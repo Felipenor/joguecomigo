@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogue Comigo | Felipenor</title>
+  <meta
+    name="description"
+    content="Contrate uma sessão para jogar com Felipenor. Escolha o jogo, preencha o formulário e faça o pagamento com segurança."
+  >
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: rgba(12, 24, 43, 0.85);
+      --card: rgba(13, 27, 49, 0.9);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #f3f7ff;
+      --muted: #adc2df;
+      --primary: #6ea8fe;
+      --primary-strong: #4d7dff;
+      --accent: #7af0d2;
+      --warning: #ffd479;
+      --danger: #ff8b8b;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(110, 168, 254, 0.22), transparent 28%),
+        radial-gradient(circle at top right, rgba(122, 240, 210, 0.16), transparent 24%),
+        linear-gradient(135deg, #040914 0%, #0a1930 55%, #07111f 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 32px 0 20px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #07111f;
+      background: linear-gradient(135deg, var(--accent), #9bd7ff);
+      box-shadow: 0 8px 24px rgba(122, 240, 210, 0.28);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      font-size: 11px;
+    }
+
+    .brand strong {
+      font-size: 20px;
+    }
+
+    .topbar-link {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 12px 24px rgba(77, 125, 255, 0.28);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-copy {
+      padding: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(122, 240, 210, 0.1);
+      border: 1px solid rgba(122, 240, 210, 0.18);
+      color: var(--accent);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.02;
+      margin-bottom: 16px;
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 20px;
+      border-radius: 16px;
+      font-weight: bold;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      box-shadow: 0 16px 34px rgba(77, 125, 255, 0.32);
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .hero-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -60px -60px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(110, 168, 254, 0.35), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-media {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 20px;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      aspect-ratio: 16 / 10;
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .price-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+
+    .price-box span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .price-value {
+      font-size: 44px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .tag-list,
+    .feature-list,
+    .rule-list,
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .tag-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 14px;
+    }
+
+    .tag {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .bullet-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .bullet-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .bullet-item strong {
+      color: var(--text);
+    }
+
+    .content {
+      padding: 18px 0 42px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .section-card {
+      padding: 30px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .feature-item,
+    .rule-item,
+    .faq-item {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--line);
+    }
+
+    .feature-item strong,
+    .rule-item strong,
+    .faq-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 16px;
+    }
+
+    .feature-item p,
+    .rule-item p,
+    .faq-item p {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .instruction-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .instruction-list li + li {
+      margin-top: 4px;
+    }
+
+    .important-note {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 212, 121, 0.3);
+      background: rgba(255, 212, 121, 0.08);
+      color: #ffe7ad;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .hint {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: normal;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(3, 8, 18, 0.75);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 15px 16px;
+      font: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(110, 168, 254, 0.16);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .payment-options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .payment-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.045);
+      cursor: pointer;
+    }
+
+    .payment-card input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .payment-card strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .payment-card span {
+      display: block;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .terms input {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .terms p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .submit-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    button[type="submit"] {
+      border: 0;
+      cursor: pointer;
+      color: white;
+      font: inherit;
+    }
+
+    .status-box {
+      margin-top: 18px;
+      display: none;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(122, 240, 210, 0.2);
+      background: rgba(122, 240, 210, 0.08);
+    }
+
+    .status-box.show {
+      display: block;
+    }
+
+    .status-box h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .status-box p,
+    .status-box li {
+      color: #dff9f2;
+      line-height: 1.65;
+    }
+
+    .status-box ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    .copy-button {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .footer {
+      padding: 22px 0 44px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: var(--accent);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .section-grid,
+      .info-grid,
+      .field-grid,
+      .tag-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .hero-card,
+      .section-card {
+        padding: 24px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 20px, 1120px);
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-badge">F</div>
+          <div>
+            <small>Jogue Comigo</small>
+            <strong>Felipenor</strong>
+          </div>
+        </div>
+        <a class="topbar-link" href="#formulario">Reservar Agora</a>
+      </div>
+
+      <div class="hero-grid">
+        <section class="panel hero-copy">
+          <div class="eyebrow">Companhia para jogar, rir e curtir a gameplay</div>
+          <h1>Quer alguém para jogar junto e não ficar sozinho?</h1>
+          <p class="lead">
+            Seja para passar o tempo, explorar um jogo novo ou simplesmente dar risada durante a
+            partida, eu jogo com você. Atendo diferentes estilos, como competitivo, cooperativo,
+            sobrevivência, RPG e muito mais, sempre com foco em uma experiência leve, divertida e respeitosa.
+          </p>
+
+          <div class="bullet-list">
+            <div class="bullet-item">
+              <strong>Diversos estilos:</strong> partidas competitivas, cooperativas, casuais e jogos de exploração.
+            </div>
+            <div class="bullet-item">
+              <strong>Ambiente sem toxicidade:</strong> a ideia é curtir o momento com respeito e bom humor.
+            </div>
+            <div class="bullet-item">
+              <strong>Reserva simples:</strong> você escolhe o jogo, marcamos um horário e fechamos pelo formulário.
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#formulario">Quero Jogar Agora</a>
+            <a class="button button-secondary" href="#detalhes">Ver detalhes</a>
+          </div>
+        </section>
+
+        <aside class="panel hero-card">
+          <div>
+            <div class="hero-media">
+              <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgt8IZQwbXkPd3fW0yzX8j_zWftUkrl-mWlWe9fpsNKSQkZedMD-D2BCCNBSz8r78vxjPKooZVVWXAsaiBAJAQPiqcZX1tXYhs-q8igMdVHpBTUkFUW3MJHbd1dYCq8DQr7CHMEna5k-NgKvooZ6pvSeCKeqB-TNtqCKuT3aaSjLhxRZMPM5Q-s51r_LuuJ/s16000/4e0593b8-4e0c-4a72-bd7d-58e4cdc4dc21.png" alt="Banner do serviço Jogue Comigo com Felipenor">
+            </div>
+
+            <div class="price-box">
+              <span>Valor da reserva</span>
+              <div class="price-value">R$ 50</div>
+            </div>
+
+            <div class="feature-list">
+              <div class="feature-item">
+                <strong>PC potente</strong>
+                <p>Meu computador roda praticamente qualquer jogo em alta qualidade para uma experiência fluida.</p>
+              </div>
+              <div class="feature-item">
+                <strong>Companhia divertida</strong>
+                <p>O foco é jogar junto, conversar, se divertir e deixar a sessão mais leve.</p>
+              </div>
+              <div class="feature-item">
+                <strong>Combinado transparente</strong>
+                <p>Antes da compra, você informa o jogo, a plataforma, o nick e o horário desejado.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tag-list">
+            <div class="tag">Reserva individual</div>
+            <div class="tag">Sem toxicidade</div>
+            <div class="tag">Jogo escolhido por você</div>
+            <div class="tag">Horário a combinar</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="container">
+      <div class="section-grid">
+        <section class="panel section-card" id="detalhes">
+          <h2 class="section-title">Como funciona</h2>
+          <p class="section-text">
+            O processo é simples: você escolhe o jogo, combinamos os detalhes da sessão
+            e depois seguimos para a reserva. A proposta aqui é jogar junto por diversão,
+            com uma experiência leve, clara e organizada.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <strong>1. Escolha o jogo</strong>
+              <p>Você informa qual jogo deseja jogar, sua plataforma e o nick para facilitar nosso contato na partida.</p>
+            </div>
+            <div class="feature-item">
+              <strong>2. Marcamos o horário</strong>
+              <p>Definimos uma disponibilidade em comum para a sessão, com duração combinada entre as partes.</p>
+            </div>
+            <div class="feature-item">
+              <strong>3. Pague e confirme</strong>
+              <p>Depois disso, você finaliza a reserva pelo site com pagamento via LivePix ou PayPal no valor de R$ 50,00.</p>
+            </div>
+          </div>
+
+          <div class="important-note" id="regras">
+            <strong>Importante:</strong> Se você pedir para jogar comigo um jogo que eu ainda não tenho,
+            e esse jogo for pago, será necessário me dar esse jogo de presente para que a partida aconteça.
+          </div>
+
+          <div class="important-note" style="margin-top: 14px;">
+            <strong>Aviso sincero:</strong> Eu jogo por diversão. Em jogos muito difíceis ou extremamente
+            competitivos, não garanto alto desempenho. A proposta é aproveitar a gameplay juntos.
+          </div>
+
+          <div class="important-note" style="margin-top: 14px;">
+            <strong>Preferência de gênero:</strong> Eu não sou fã de jogos de terror. O único jogo desse estilo
+            que eu realmente gosto e consigo curtir é <strong>Once Human</strong>. Fora isso, eu simplesmente
+            não gosto de jogos de terror, então esse gênero não faz parte da minha preferência.
+          </div>
+        </section>
+
+        <section class="panel section-card" id="formulario">
+          <h2 class="section-title">Formulário de reserva</h2>
+          <p class="section-text">
+            Preencha os campos abaixo e escolha como deseja pagar. O valor da reserva é fixo em <strong>R$ 50,00</strong>.
+          </p>
+
+          <form id="booking-form">
+            <div class="field-grid">
+              <div>
+                <label for="nome">Seu nome</label>
+                <input id="nome" name="nome" type="text" placeholder="Digite seu nome" required>
+              </div>
+              <div>
+                <label for="nick">Seu nick no jogo</label>
+                <input id="nick" name="nick" type="text" placeholder="Ex: Player123" required>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <div>
+                <label for="jogo">Qual jogo você quer jogar comigo?</label>
+                <input id="jogo" name="jogo" type="text" placeholder="Ex: Minecraft, League of Legends, Roblox, Once Human..." required>
+              </div>
+              <div>
+                <label for="idade">
+                  Sua idade
+                  <span class="hint">Opcional</span>
+                </label>
+                <input id="idade" name="idade" type="number" min="0" max="120" placeholder="Opcional">
+              </div>
+            </div>
+
+            <div>
+              <label for="mensagem">Observações</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Conte mais detalhes sobre o horário desejado, a plataforma, o modo de jogo ou outras informações."></textarea>
+            </div>
+
+            <div>
+              <label>Escolha a forma de pagamento</label>
+              <div class="payment-options">
+                <label class="payment-card" for="livepix">
+                  <input id="livepix" name="pagamento" type="radio" value="livepix" required>
+                  <span>
+                    <strong>LivePix</strong>
+                    <span>Pagamento rápido pelo link: livepix.gg/felipenor</span>
+                  </span>
+                </label>
+
+                <label class="payment-card" for="paypal">
+                  <input id="paypal" name="pagamento" type="radio" value="paypal" required>
+                  <span>
+                    <strong>PayPal</strong>
+                    <span>Pagamento direto de R$ 50,00 pelo seu link oficial do PayPal.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <label class="terms" for="aceite">
+              <input id="aceite" name="aceite" type="checkbox" required>
+              <p>
+                Eu entendi que a reserva custa <strong>R$ 50,00</strong> e que, se eu escolher
+                um jogo pago que o Felipenor não possui, eu preciso dar esse jogo de presente
+                para que possamos jogar juntos.
+              </p>
+            </label>
+
+            <label class="terms" for="sem-reembolso">
+              <input id="sem-reembolso" name="sem-reembolso" type="checkbox" required>
+              <p>
+                Declaro estar ciente de que o valor pago refere-se a uma <strong>reserva de agenda e disponibilidade</strong>
+                para uma sessão personalizada de jogo com o Felipenor. Ao prosseguir, reconheço que, após a
+                confirmação do pagamento, <strong>não haverá cancelamento ou reembolso</strong> em razão da natureza
+                individual e previamente reservada do serviço, <strong>ressalvadas as hipóteses previstas na
+                legislação aplicável</strong>.
+              </p>
+            </label>
+
+            <div class="submit-wrap">
+              <button class="button button-primary" type="submit">Ir para pagamento</button>
+              <a class="button button-secondary" href="https://livepix.gg/felipenor" target="_blank" rel="noopener noreferrer">Abrir LivePix</a>
+              <a
+                class="button button-secondary"
+                href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=felipeczs41@gmail.com&currency_code=BRL&amount=50"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir PayPal
+              </a>
+            </div>
+          </form>
+
+          <div class="status-box" id="status-box" aria-live="polite">
+            <h3>Pedido preparado</h3>
+            <p id="status-message"></p>
+            <ul id="status-summary"></ul>
+            <button class="copy-button" id="copy-button" type="button">Copiar resumo do pedido</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel section-card" style="margin-top: 28px;">
+        <h2 class="section-title">Por que jogar comigo</h2>
+        <p class="section-text">
+          O serviço foi pensado para quem quer companhia real dentro do jogo, sem pressão e sem clima pesado.
+          A ideia é transformar a partida em um momento divertido, seja para testar algo novo ou simplesmente não jogar sozinho.
+        </p>
+
+        <div class="info-grid">
+          <div class="faq-item">
+            <strong>O que você pode esperar</strong>
+            <p>Companhia divertida, respeito durante a gameplay e um ambiente leve com bom humor.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Perfeito para quem</strong>
+            <p>Quer companhia para jogar, não gosta de jogar sozinho ou só quer se divertir por algumas horas.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Diferencial</strong>
+            <p>Estrutura pronta para rodar jogos exigentes com boa fluidez, ajudando a manter a experiência mais agradável.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel section-card" style="margin-top: 28px;">
+        <h2 class="section-title">Instruções antes da compra</h2>
+        <p class="section-text">
+          Para facilitar a reserva e evitar desencontros, confira as orientações abaixo antes de finalizar o pagamento.
+        </p>
+
+        <ol class="instruction-list">
+          <li>Entre em contato antes de comprar para combinarmos o jogo e o horário.</li>
+          <li>Informe qual jogo você deseja jogar e em qual plataforma vai jogar.</li>
+          <li>Envie seu nick, ID ou outra informação necessária para entrar na partida.</li>
+          <li>Se eu ainda não tiver o jogo e ele for pago, será necessário me enviar de presente.</li>
+          <li>Combine a duração da sessão, como por exemplo 1 hora, 2 horas ou outro período.</li>
+          <li>Mantenha uma conduta respeitosa para que a experiência continue leve e divertida.</li>
+        </ol>
+
+        <div class="important-note" style="margin-top: 18px;">
+          <strong>Horários:</strong> disponibilidade a combinar. Eu respondo o mais rápido possível para organizar a jogatina.
+        </div>
+      </section>
+
+      <section class="panel section-card" style="margin-top: 28px;">
+        <h2 class="section-title">Perguntas frequentes</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <strong>Quanto custa jogar com você?</strong>
+            <p>O valor da reserva é fixo: <strong>R$ 50,00</strong> por pedido enviado neste site.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Posso pedir qualquer jogo?</strong>
+            <p>Sim. Se o jogo for gratuito, é só combinar. Se ele for pago e eu ainda não tiver, você precisa me dar o jogo de presente.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Quais tipos de jogo você atende?</strong>
+            <p>Competitivo, cooperativo, sobrevivência, RPG e outros estilos, sempre dependendo da disponibilidade e da combinação prévia.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Você joga terror?</strong>
+            <p>Em geral, não. Eu não gosto de jogos de terror. A exceção é <strong>Once Human</strong>, que é o único desse estilo que eu realmente curto.</p>
+          </div>
+          <div class="faq-item">
+            <strong>Minha idade é obrigatória?</strong>
+            <p>Não. O campo idade é opcional, então você pode deixar em branco se preferir.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Reserva para jogar com <strong>Felipenor</strong> • Pagamento via
+      <a href="https://livepix.gg/felipenor" target="_blank" rel="noopener noreferrer">LivePix</a>
+      ou
+      <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=felipeczs41@gmail.com&currency_code=BRL&amount=50" target="_blank" rel="noopener noreferrer">PayPal</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById("booking-form");
+      var statusBox = document.getElementById("status-box");
+      var statusMessage = document.getElementById("status-message");
+      var statusSummary = document.getElementById("status-summary");
+      var copyButton = document.getElementById("copy-button");
+      var lastSummaryText = "";
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function buildSummary(data) {
+        return [
+          "Nome: " + data.nome,
+          "Nick no jogo: " + data.nick,
+          "Jogo pedido: " + data.jogo,
+          "Idade: " + (data.idade || "Não informada"),
+          "Observações: " + (data.mensagem || "Nenhuma"),
+          "Pagamento escolhido: " + data.pagamentoLabel,
+          "Valor: R$ 50,00"
+        ].join("\n");
+      }
+
+      function fillSummaryList(data) {
+        statusSummary.innerHTML =
+          "<li><strong>Nome:</strong> " + escapeHtml(data.nome) + "</li>" +
+          "<li><strong>Nick:</strong> " + escapeHtml(data.nick) + "</li>" +
+          "<li><strong>Jogo:</strong> " + escapeHtml(data.jogo) + "</li>" +
+          "<li><strong>Idade:</strong> " + escapeHtml(data.idade || "Não informada") + "</li>" +
+          "<li><strong>Pagamento:</strong> " + escapeHtml(data.pagamentoLabel) + "</li>";
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var nome = document.getElementById("nome").value.trim();
+        var nick = document.getElementById("nick").value.trim();
+        var jogo = document.getElementById("jogo").value.trim();
+        var idade = document.getElementById("idade").value.trim();
+        var mensagem = document.getElementById("mensagem").value.trim();
+        var pagamento = form.querySelector("input[name='pagamento']:checked");
+
+        if (!pagamento) {
+          alert("Escolha uma forma de pagamento para continuar.");
+          return;
+        }
+
+        var pagamentoLabel = pagamento.value === "livepix" ? "LivePix" : "PayPal";
+        var data = {
+          nome: nome,
+          nick: nick,
+          jogo: jogo,
+          idade: idade,
+          mensagem: mensagem,
+          pagamentoLabel: pagamentoLabel
+        };
+
+        lastSummaryText = buildSummary(data);
+        fillSummaryList(data);
+        statusBox.classList.add("show");
+
+        if (pagamento.value === "paypal") {
+          var paypalUrl = new URL("https://www.paypal.com/cgi-bin/webscr");
+          paypalUrl.searchParams.set("cmd", "_xclick");
+          paypalUrl.searchParams.set("business", "felipeczs41@gmail.com");
+          paypalUrl.searchParams.set("currency_code", "BRL");
+          paypalUrl.searchParams.set("amount", "50");
+          paypalUrl.searchParams.set("item_name", "Reserva para jogar com Felipenor");
+          paypalUrl.searchParams.set("custom", lastSummaryText);
+          statusMessage.textContent = "Seu pedido foi preparado e você será levado ao PayPal para concluir o pagamento.";
+          window.open(paypalUrl.toString(), "_blank", "noopener,noreferrer");
+        } else {
+          statusMessage.textContent = "Seu pedido foi preparado. Agora conclua o pagamento no LivePix e use o resumo abaixo para organizar sua reserva.";
+          window.open("https://livepix.gg/felipenor", "_blank", "noopener,noreferrer");
+        }
+      });
+
+      copyButton.addEventListener("click", function () {
+        if (!lastSummaryText) {
+          return;
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastSummaryText).then(function () {
+            copyButton.textContent = "Resumo copiado";
+          }).catch(function () {
+            copyButton.textContent = "Não foi possível copiar";
+          });
+          return;
+        }
+
+        copyButton.textContent = "Copie manualmente abaixo";
+      });
+    }());
+  </script>
+</body>
+</html>
